@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Racha TikTok</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff3e0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+    img {
+      width: 220px;
+      margin-bottom: 20px;
+    }
+    button {
+      font-size: 20px;
+      padding: 14px 28px;
+      margin: 10px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+  </style>
+</head>
+<body>
+
+  <img src="https://i.imgur.com/JzvZ3Zp.png" alt="Llama 🔥">
+
+  <h2>¿Haces conmigo racha en TikTok? 🥺🔥</h2>
+
+  <button id="si">Sí 💛</button>
+  <button id="no">No 😒</button>
+
+  <script>
+    const botonSi = document.getElementById("si");
+    const botonNo = document.getElementById("no");
+
+    const frases = [
+      "Sí 💛",
+      "Por favor 🥺",
+      "Venga vaaa 😭",
+      "Solo una racha 🙏",
+      "No seas mala 😅",
+      "Di que sí 😍🔥",
+      "YA DI QUE SÍ 😤🔥"
+    ];
+
+    let contador = 0;
+    let escala = 1;
+
+    botonNo.addEventListener("click", () => {
+      contador++;
+      escala += 0.25;
+
+      botonSi.style.transform = `scale(${escala})`;
+      botonSi.textContent = frases[contador % frases.length];
+    });
+
+    botonSi.addEventListener("click", () => {
+      document.body.innerHTML = `
+        <img src="https://i.imgur.com/JzvZ3Zp.png" width="250">
+        <h1>🔥 SABÍA QUE DIRÍAS QUE SÍ 🔥</h1>
+        <p>La racha está asegurada 😎</p>
+      `;
+    });
+  </script>
+
+</body>
+</html>
